@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
+import { JwtModule } from '@nestjs/jwt';
 import { UsuariosModule } from './usuarios/usuarios.module';
 import { DepartamentosModule } from './departamentos/departamentos.module';
 import { CategoriasModule } from './categorias/categorias.module';
@@ -11,6 +12,7 @@ import { TicketsSeguidoresModule } from './tickets-seguidores/tickets-seguidores
 import { TicketsEtiquetasModule } from './tickets-etiquetas/tickets-etiquetas.module';
 import { TicketsAsignacionesModule } from './tickets-asignaciones/tickets-asignaciones.module';
 import { AdjuntosModule } from './adjuntos/adjuntos.module';
+import { JwtStrategy } from './common/strategies/jwt.strategy';
 
 @Module({
   imports: [
@@ -25,6 +27,11 @@ import { AdjuntosModule } from './adjuntos/adjuntos.module';
       autoLoadEntities: true,
       synchronize: true,
     }),
+    JwtModule.register({
+      global: true,
+      secret: 'pg2_2025',
+      signOptions: { expiresIn: '1d' },
+    }),
     UsuariosModule,
     DepartamentosModule,
     CategoriasModule,
@@ -37,6 +44,6 @@ import { AdjuntosModule } from './adjuntos/adjuntos.module';
     AdjuntosModule,
   ],
   controllers: [],
-  providers: [],
+  providers: [JwtStrategy],
 })
 export class AppModule { }

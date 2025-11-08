@@ -12,8 +12,13 @@ export class AdjuntosService {
   ) {}
 
   async crear(crearAdjuntoDto: CrearAdjuntoDto): Promise<Adjunto> {
-    const adjunto = this.adjuntoRepository.create(crearAdjuntoDto);
-    return await this.adjuntoRepository.save(adjunto);
+    try {
+      const adjunto = this.adjuntoRepository.create(crearAdjuntoDto);
+      return await this.adjuntoRepository.save(adjunto);
+    } catch (error) {
+      // El filtro global se encargará de manejar el error
+      throw error;
+    }
   }
 
   async obtenerTodos(): Promise<Adjunto[]> {

@@ -50,13 +50,14 @@ export class UsuariosController {
       return {
         success: true,
         message: 'Autenticación exitosa',
-        token: result.token,
-        usuario: result.usuario
+        usuario: result.usuario,
+        access_token: result.access_token
       };
     } else {
       throw new NotFoundException('Credenciales incorrectas');
     }
   }
+
 
   @Post('recovery')
   async recovery(@Body() recoveryUsuarioDto: RecoveryUsuarioDto) {

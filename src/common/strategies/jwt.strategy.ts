@@ -1,20 +1,18 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
-import { JwtAuthService } from '../services/jwt.service';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(private readonly jwtAuthService: JwtAuthService) {
+  constructor() {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: process.env.JWT_SECRET || 'fallback-secret-key',
+      secretOrKey: 'pg2_2025',
     });
   }
 
   async validate(payload: any) {
-    // El payload ya contiene la información del usuario desde el login
-    return payload;
+    return { userId: payload.sub, username: payload.username };
   }
 }

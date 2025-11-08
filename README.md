@@ -11,8 +11,8 @@ Para acceder a la mayoría de los endpoints, necesitas incluir el token JWT en e
 - **JSON**:
   ```json
   {
-    "nombre_usuario": "string",
-    "contrasena_hash": "string"
+    "nombre_usuario": "juan.perez",
+    "contrasena_hash": "Abc123456!"
   }
   ```
 - **Respuesta esperada**:
@@ -20,15 +20,15 @@ Para acceder a la mayoría de los endpoints, necesitas incluir el token JWT en e
   {
     "success": true,
     "message": "Autenticación exitosa",
-    "token": "jwt_token_here",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
     "usuario": {
       "id": 1,
-      "nombre_usuario": "string",
-      "correo_electronico": "string",
-      "rol": "admin|tecnico|agente|usuario",
+      "nombre_usuario": "juan.perez",
+      "correo_electronico": "juan.perez@empresa.com",
+      "rol": "tecnico",
       "activo": true,
-      "fecha_creacion": "2023-01-01T00:00:00.000Z",
-      "fecha_actualizacion": "2023-01-01T00:00:00.000Z"
+      "fecha_creacion": "02-11-2025 10:30",
+      "fecha_actualizacion": "02-11-2025 10:30"
     }
   }
   ```
@@ -38,8 +38,8 @@ Para acceder a la mayoría de los endpoints, necesitas incluir el token JWT en e
 - **JSON**:
   ```json
   {
-    "nombre_usuario": "string",
-    "correo_electronico": "string"
+    "nombre_usuario": "maria.garcia",
+    "correo_electronico": "maria.garcia@empresa.com"
   }
   ```
 - **Respuesta esperada**:
@@ -47,7 +47,7 @@ Para acceder a la mayoría de los endpoints, necesitas incluir el token JWT en e
   {
     "success": true,
     "message": "Datos verificados correctamente, puedes continuar con la recuperación.",
-    "id": 1
+    "id": 2
   }
   ```
 
@@ -58,10 +58,10 @@ Para acceder a la mayoría de los endpoints, necesitas incluir el token JWT en e
 - **JSON**:
   ```json
   {
-    "nombre_usuario": "string",
-    "correo_electronico": "string",
-    "contrasena_hash": "string",
-    "rol": "admin|tecnico|agente|usuario",
+    "nombre_usuario": "carlos.rodriguez",
+    "correo_electronico": "carlos.rodriguez@empresa.com",
+    "contrasena_hash": "Xyz789123!",
+    "rol": "agente",
     "activo": true
   }
   ```
@@ -96,8 +96,8 @@ Para acceder a la mayoría de los endpoints, necesitas incluir el token JWT en e
 - **JSON**:
   ```json
   {
-    "nombre": "string",
-    "descripcion": "string"
+    "nombre": "Soporte Técnico",
+    "descripcion": "Departamento encargado de resolver problemas técnicos y dar asistencia a usuarios"
   }
   ```
 - **Respuesta esperada**: Objeto departamento creado
@@ -131,8 +131,8 @@ Para acceder a la mayoría de los endpoints, necesitas incluir el token JWT en e
 - **JSON**:
   ```json
   {
-    "nombre": "string",
-    "color": "string"
+    "nombre": "Bug Crítico",
+    "color": "#FF0000"
   }
   ```
 - **Respuesta esperada**: Objeto etiqueta creado
@@ -166,8 +166,8 @@ Para acceder a la mayoría de los endpoints, necesitas incluir el token JWT en e
 - **JSON**:
   ```json
   {
-    "nombre": "string",
-    "descripcion": "string",
+    "nombre": "Problemas de Hardware",
+    "descripcion": "Incidencias relacionadas con equipos físicos",
     "id_departamento": 1
   }
   ```
@@ -202,14 +202,14 @@ Para acceder a la mayoría de los endpoints, necesitas incluir el token JWT en e
 - **JSON**:
   ```json
   {
-    "titulo": "string",
-    "descripcion": "string",
-    "prioridad": "baja|media|alta|critica",
-    "estado": "abierto|en_progreso|en_espera|resuelto|cerrado|cancelado",
-    "id_usuario_creador": 1,
+    "titulo": "PC no enciende después de actualización",
+    "descripcion": "Después de la última actualización de Windows, el equipo no inicia correctamente y muestra pantalla azul",
+    "prioridad": "alta",
+    "estado": "abierto",
+    "id_usuario_creador": 2,
     "id_usuario_asignado": 1,
     "id_departamento": 1,
-    "id_categoria": 1
+    "id_categoria": 3
   }
   ```
 - **Respuesta esperada**: Objeto ticket creado
@@ -245,8 +245,8 @@ Para acceder a la mayoría de los endpoints, necesitas incluir el token JWT en e
   {
     "id_ticket": 1,
     "id_usuario": 1,
-    "contenido": "string",
-    "es_interno": false
+    "contenido": "He verificado los logs del sistema y parece ser un problema con los controladores de video. Procederé a reinstalarlos.",
+    "es_interno": true
   }
   ```
 - **Respuesta esperada**: Objeto comentario creado
@@ -286,10 +286,10 @@ Para acceder a la mayoría de los endpoints, necesitas incluir el token JWT en e
   {
     "id_ticket": 1,
     "id_comentario": 1,
-    "nombre_archivo": "string",
-    "tipo_mime": "string",
-    "tamano_bytes": 1024,
-    "url_almacenamiento": "string"
+    "nombre_archivo": "log_error_sistema.txt",
+    "tipo_mime": "text/plain",
+    "tamano_bytes": 2048,
+    "url_almacenamiento": "https://storage.empresa.com/tickets/2025/11/log_error_sistema.txt"
   }
   ```
 - **Respuesta esperada**: Objeto adjunto creado
@@ -327,9 +327,9 @@ Para acceder a la mayoría de los endpoints, necesitas incluir el token JWT en e
   ```json
   {
     "id_ticket": 1,
-    "id_usuario_asignado": 1,
+    "id_usuario_asignado": 3,
     "id_usuario_asignador": 1,
-    "razon": "string"
+    "razon": "Reasignado al especialista en problemas de hardware"
   }
   ```
 - **Respuesta esperada**: Objeto asignación creado
@@ -363,7 +363,7 @@ Para acceder a la mayoría de los endpoints, necesitas incluir el token JWT en e
   ```json
   {
     "id_ticket": 1,
-    "id_usuario": 1
+    "id_usuario": 4
   }
   ```
 - **Respuesta esperada**: Objeto seguidor creado
@@ -393,7 +393,7 @@ Para acceder a la mayoría de los endpoints, necesitas incluir el token JWT en e
   ```json
   {
     "id_ticket": 1,
-    "id_etiqueta": 1
+    "id_etiqueta": 2
   }
   ```
 - **Respuesta esperada**: Objeto etiqueta de ticket creado
@@ -420,5 +420,6 @@ Para acceder a la mayoría de los endpoints, necesitas incluir el token JWT en e
 - Todos los endpoints requieren autenticación JWT excepto login y recovery.
 - Las respuestas de error siguen el formato estándar de NestJS.
 - Los IDs son números enteros.
-- Las fechas están en formato ISO 8601.
+- Las fechas se manejan en el formato "DD-MM-YYYY HH:mm" (ejemplo: "02-11-2025 10:30").
 - Los campos opcionales están marcados con `?` en los DTOs.
+- Todas las horas se manejan en formato 24 horas (00:00 a 23:59).

@@ -1,10 +1,10 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Usuario } from './entities/usuario.entity';
 import { CrearUsuarioDto } from './dto/crear-usuario.dto';
 import { ActualizarUsuarioDto } from './dto/actualizar-usuario.dto';
-import { JwtAuthService } from '../common/services/jwt.service';
+import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 
 @Injectable()
@@ -12,14 +12,19 @@ export class UsuariosService {
   constructor(
     @InjectRepository(Usuario)
     private readonly usuarioRepository: Repository<Usuario>,
-    private readonly jwtAuthService: JwtAuthService,
+    private readonly jwtService: JwtService,
   ) {}
 
   // Crear un nuevo usuario
   async crear(crearUsuarioDto: CrearUsuarioDto) {
-    // La encriptación se maneja automáticamente en el @BeforeInsert() de la entidad
-    const usuario = this.usuarioRepository.create(crearUsuarioDto);
-    return await this.usuarioRepository.save(usuario);
+    try {
+      // La encriptación se maneja automáticamente en el @BeforeInsert() de la entidad
+      const usuario = this.usuarioRepository.create(crearUsuarioDto);
+      return await this.usuarioRepository.save(usuario);
+    } catch (error) {
+      // El filtro global se encargará de manejar el error
+      throw error;
+    }
   }
 
   // Obtener todos los usuarios
@@ -59,7 +64,7 @@ export class UsuariosService {
   // Método para autenticar al usuario
   async autenticar(nombre_usuario: string, contrasena_hash: string): Promise<{
     success: boolean;
-    token?: string;
+    message: string;
     usuario?: {
       id: number;
       nombre_usuario: string;
@@ -67,6 +72,7 @@ export class UsuariosService {
       rol: string;
       activo: boolean;
     };
+    access_token?: string;
   }> {
     const usuario = await this.usuarioRepository.findOneBy({ nombre_usuario });
 
@@ -82,32 +88,31 @@ export class UsuariosService {
     // Comparar la contraseña proporcionada con la almacenada
     const esMatch = await bcrypt.compare(contrasena_hash, usuario.contrasena_hash);
 
-    if (esMatch) {
-      // Crear payload para el JWT
-      const payload = {
-        sub: usuario.id,
+    if (!esMatch) {
+      throw new UnauthorizedException('Credenciales inválidas');
+    }
+
+    // Generar el JWT token
+    const payload = { 
+      sub: usuario.id,
+      username: usuario.nombre_usuario,
+      role: usuario.rol
+    };
+    
+    const token = this.jwtService.sign(payload);
+
+    return {
+      success: true,
+      message: 'Autenticación exitosa',
+      usuario: {
+        id: usuario.id,
         nombre_usuario: usuario.nombre_usuario,
         correo_electronico: usuario.correo_electronico,
         rol: usuario.rol,
-      };
-
-      // Generar token JWT
-      const token = this.jwtAuthService.generateToken(payload);
-
-      return {
-        success: true,
-        token,
-        usuario: {
-          id: usuario.id,
-          nombre_usuario: usuario.nombre_usuario,
-          correo_electronico: usuario.correo_electronico,
-          rol: usuario.rol,
-          activo: usuario.activo,
-        }
-      };
-    }
-
-    return { success: false };
+        activo: usuario.activo,
+      },
+      access_token: token
+    };
   }
 
    // Verificar datos para la recuperación de contraseña (nombre de usuario y correo)

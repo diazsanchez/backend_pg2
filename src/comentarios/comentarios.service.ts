@@ -13,8 +13,13 @@ export class ComentariosService {
   ) {}
 
   async crear(crearComentarioDto: CrearComentarioDto): Promise<Comentario> {
-    const comentario = this.comentarioRepository.create(crearComentarioDto);
-    return await this.comentarioRepository.save(comentario);
+    try {
+      const comentario = this.comentarioRepository.create(crearComentarioDto);
+      return await this.comentarioRepository.save(comentario);
+    } catch (error) {
+      // El filtro global se encargará de manejar el error
+      throw error;
+    }
   }
 
   async obtenerTodos(): Promise<Comentario[]> {
